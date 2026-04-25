@@ -2,40 +2,41 @@ package com.priyanka.backend.assessment.mapper;
 
 import com.priyanka.backend.assessment.dto.DeviceNoteDTO;
 import com.priyanka.backend.assessment.entity.DeviceNote;
-import lombok.extern.slf4j.Slf4j;
+import java.time.LocalDateTime;
 
-@Slf4j
 public class DeviceMapper {
 
-    public static DeviceNote mapDtoToEntity(DeviceNoteDTO dto) {
 
-        if (dto == null) {
-            log.warn("DeviceNoteDTO is null, cannot convert to entity");
-            return null;
+
+        // DTO → ENTITY
+        public static DeviceNote mapDtoToEntity(DeviceNoteDTO dto) {
+
+            if (dto == null) {
+                return null;
+            }
+
+            return DeviceNote.builder()
+                    .id(dto.getId())
+                    .deviceId(dto.getDeviceId())
+                    .note(dto.getNote())
+                    .createdBy(dto.getCreatedBy())
+                    .createdAt(dto.getCreatedAt())
+                    .build();
         }
 
-        log.debug("Mapping DTO to Entity for deviceName: {}", dto.getDeviceName());
+        // ENTITY → DTO
+        public static DeviceNoteDTO mapEntityToDto(DeviceNote entity) {
 
-        return DeviceNote.builder()
-                .id(dto.getId())
-                .deviceName(dto.getDeviceName())
-                .note(dto.getNote())
-                .build();
-    }
+            if (entity == null) {
+                return null;
+            }
 
-    public static DeviceNoteDTO mapEntityToDto(DeviceNote entity) {
-
-        if (entity == null) {
-            log.warn("DeviceNote entity is null, cannot convert to DTO");
-            return null;
+            return DeviceNoteDTO.builder()
+                    .id(entity.getId())
+                    .deviceId(entity.getDeviceId())
+                    .note(entity.getNote())
+                    .createdBy(entity.getCreatedBy())
+                    .createdAt(entity.getCreatedAt())
+                    .build();
         }
-
-        log.debug("Mapping Entity to DTO for id: {}", entity.getId());
-
-        return DeviceNoteDTO.builder()
-                .id(entity.getId())
-                .deviceName(entity.getDeviceName())
-                .note(entity.getNote())
-                .build();
     }
-}

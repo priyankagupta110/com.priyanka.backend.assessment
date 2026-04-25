@@ -5,13 +5,13 @@ import java.util.List;
 
 public interface DeviceService {
 
-    DeviceNoteDTO createDeviceNote(DeviceNoteDTO deviceNoteDTO);
+    DeviceNoteDTO createDeviceNote(DeviceNoteDTO dto);
 
     DeviceNoteDTO getDeviceNoteById(Long id);
 
     List<DeviceNoteDTO> getAllDeviceNotes();
 
-    DeviceNoteDTO updateDeviceNote(Long id, DeviceNoteDTO deviceNoteDTO);
+    DeviceNoteDTO updateDeviceNote(Long id, DeviceNoteDTO dto);
 
     void deleteDeviceNote(Long id);
 }

@@ -20,6 +20,5 @@ spring:
     enabled: true
     change-log: classpath:/db/changelog/db.changelog-master.xml
 
-  # optional but recommended
   mvc:
     open-in-view: false
